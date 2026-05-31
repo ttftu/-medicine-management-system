@@ -1,0 +1,32 @@
+# Maven
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Node / frontend
+node_modules/
+
+# Temporary
+*.log
+*.tmp
+.claude/
+
+# Stitch exports (原始设计稿，不需要上传)
+前端/stitch_export/
+前端/batch2/
+前端/stitch_.zip
+前端/第二批.zip
+
+# MySQL data
+*.sql.bak

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>药品管理系统</title>
+
+  <!-- ===== Tailwind CSS CDN ===== -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#d3e4fe",
+            "surface-tint": "#455f88",
+            "on-tertiary-fixed-variant": "#633f0f",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#9fcdff",
+            "on-secondary-container": "#245783",
+            "on-surface-variant": "#43474e",
+            "surface-container-highest": "#d3e4fe",
+            "on-tertiary-fixed": "#2b1700",
+            "on-background": "#0b1c30",
+            "error-container": "#ffdad6",
+            "primary-container": "#1a365d",
+            "surface-dim": "#cbdbf5",
+            "tertiary-fixed": "#ffddba",
+            "on-primary-fixed": "#001b3c",
+            "tertiary-fixed-dim": "#f2bc82",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "tertiary": "#321b00",
+            "surface": "#f8f9ff",
+            "primary-fixed": "#d6e3ff",
+            "primary": "#002045",
+            "on-secondary-fixed": "#001d34",
+            "secondary-fixed-dim": "#9ccbfd",
+            "secondary": "#30628e",
+            "on-surface": "#0b1c30",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#eaf1ff",
+            "primary-fixed-dim": "#adc7f7",
+            "inverse-surface": "#213145",
+            "outline-variant": "#c4c6cf",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed-variant": "#2d476f",
+            "tertiary-container": "#4f2e00",
+            "surface-bright": "#f8f9ff",
+            "secondary-fixed": "#cfe5ff",
+            "background": "#f8f9ff",
+            "inverse-primary": "#adc7f7",
+            "on-primary-container": "#86a0cd",
+            "on-tertiary-container": "#c6955e",
+            "surface-container-high": "#dce9ff",
+            "error": "#ba1a1a",
+            "outline": "#74777f",
+            "on-secondary-fixed-variant": "#104a75",
+            "surface-container": "#e5eeff",
+            "surface-container-low": "#eff4ff"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "md": "16px",
+            "sm": "8px",
+            "lg": "24px",
+            "xl": "32px",
+            "sidebar-width": "260px",
+            "base": "4px",
+            "margin-desktop": "24px",
+            "xs": "4px",
+            "gutter": "16px"
+          },
+          fontFamily: {
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "title-md": ["Inter"],
+            "code-md": ["JetBrains Mono"],
+            "body-sm": ["Inter"]
+          },
+          fontSize: {
+            "body-lg": ["16px", {"lineHeight":"24px","fontWeight":"400"}],
+            "title-lg": ["20px", {"lineHeight":"28px","fontWeight":"600"}],
+            "body-md": ["14px", {"lineHeight":"20px","fontWeight":"400"}],
+            "label-md": ["13px", {"lineHeight":"16px","letterSpacing":"0.05em","fontWeight":"500"}],
+            "display-lg": ["32px", {"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],
+            "headline-md": ["24px", {"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"600"}],
+            "title-md": ["16px", {"lineHeight":"24px","fontWeight":"600"}],
+            "code-md": ["14px", {"lineHeight":"20px","fontWeight":"400"}],
+            "body-sm": ["12px", {"lineHeight":"18px","fontWeight":"400"}]
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- ===== 字体（使用国内可访问的镜像 CDN） ===== -->
+  <link rel="preconnect" href="https://fonts.loli.net" />
+  <link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+  <link href="https://fonts.loli.net/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.loli.net/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <!-- ===== 自定义 CSS ===== -->
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+
+<body class="font-body-md text-body-md text-on-surface overflow-hidden">
+
+  <!-- ============================================================
+       LOGIN MODE (未登录)
+       ============================================================ -->
+  <div id="app-login" class="hidden">
+    <!-- login.js 将渲染到这里 -->
+  </div>
+
+  <!-- ============================================================
+       APP SHELL MODE (已登录)
+       ============================================================ -->
+  <div id="app-shell" class="hidden">
+    <!-- components/shell.js 将渲染侧边栏 + 顶栏 + 内容区 -->
+  </div>
+
+  <!-- ============================================================
+       Toast 通知容器
+       ============================================================ -->
+  <div id="toast-container"></div>
+
+  <!-- ============================================================
+       JavaScript — 按依赖顺序加载
+       ============================================================ -->
+  <!-- 1. 基础库 -->
+  <script src="js/store.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/router.js"></script>
+
+  <!-- 2. 通用组件 -->
+  <script src="js/components/modal.js"></script>
+  <script src="js/components/table.js"></script>
+  <script src="js/components/pagination.js"></script>
+  <script src="js/components/form.js"></script>
+  <script src="js/components/tree.js"></script>
+  <script src="js/components/breadcrumb.js"></script>
+  <script src="js/components/statsCard.js"></script>
+  <script src="js/components/statusBadge.js"></script>
+
+  <!-- 3. Shell（需在页面之前加载） -->
+  <script src="js/components/shell.js"></script>
+
+  <!-- 4. 页面模块 -->
+  <script src="js/pages/login.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+  <script src="js/pages/drug-category.js"></script>
+  <script src="js/pages/drug-info.js"></script>
+  <script src="js/pages/stock-query.js"></script>
+  <script src="js/pages/stock-records.js"></script>
+  <script src="js/pages/purchase-order.js"></script>
+  <script src="js/pages/purchase-order-detail.js"></script>
+  <script src="js/pages/sale-order.js"></script>
+  <script src="js/pages/sale-order-detail.js"></script>
+  <script src="js/pages/prescription-review.js"></script>
+  <script src="js/pages/user-mgmt.js"></script>
+  <script src="js/pages/role-mgmt.js"></script>
+  <script src="js/pages/menu-mgmt.js"></script>
+
+  <!-- 5. 启动脚本 -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
